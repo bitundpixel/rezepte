@@ -19,6 +19,3 @@
 3. Möhren, Linsen, Brühe und etwas Curry zugeben.
 4. 20–25 Minuten köcheln, bis Möhren und Linsen weich sind.
 5. Fein pürieren, mit Zitronensaft, Pfeffer und Salz abschmecken. Optional mit Joghurt servieren.
-
-## Meal-Prep
-Gekühlt 2–3 Tage haltbar, gut einfrierbar. Beim Erwärmen mit Wasser oder Brühe verdünnen.
