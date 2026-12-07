@@ -1,3 +1,14 @@
+---
+title: "Brokkoli-Käse-Suppe light"
+kategorie: suppen
+tags:
+  - suppe
+  - vegetarisch
+  - brokkoli
+  - kaese
+  - cremig
+---
+
 # Brokkoli-Käse-Suppe light
 
 **Ergibt:** 4 Portionen · **ca. 300 kcal und 19 g Eiweiß pro Portion**
