@@ -1,3 +1,14 @@
+---
+title: "Asiatische Hähnchensuppe"
+kategorie: suppen
+tags:
+  - suppe
+  - asiatisch
+  - haehnchen
+  - nudeln
+  - ingwer
+---
+
 # Asiatische Hähnchensuppe
 
 **Ergibt:** 4 Portionen · **ca. 390 kcal und 36 g Eiweiß pro Portion**
