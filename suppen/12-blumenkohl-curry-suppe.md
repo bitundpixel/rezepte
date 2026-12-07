@@ -1,3 +1,16 @@
+---
+title: "Blumenkohl-Curry-Suppe mit Kichererbsen"
+kategorie: suppen
+tags:
+  - suppe
+  - vegetarisch
+  - vegan-option
+  - blumenkohl
+  - kichererbsen
+  - curry
+  - kokos
+---
+
 # Blumenkohl-Curry-Suppe mit Kichererbsen
 
 **Ergibt:** 4 Portionen · **ca. 340 kcal und 14 g Eiweiß pro Portion**
