@@ -19,6 +19,3 @@
 3. Zwiebel, Paprika und Champignons anschwitzen.
 4. Zucchini, Tomaten und Brühe zugeben und 10 Minuten köcheln.
 5. Hähnchen zurückgeben und weitere 8–10 Minuten garen, bis es durch ist. Würzen.
-
-## Meal-Prep
-Gekühlt 2–3 Tage haltbar und einfrierbar. Beim Aufwärmen vollständig durcherhitzen.
