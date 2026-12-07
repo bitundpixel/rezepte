@@ -18,6 +18,3 @@
 3. 12–15 Minuten köcheln, dann Kasseler und Erbsen zugeben.
 4. Weitere 8–10 Minuten garen, bis Kartoffeln weich und Kasseler heiß sind.
 5. Mit Majoran und Pfeffer abschmecken; wegen des Kasselers erst zum Schluss salzen.
-
-## Meal-Prep
-Gekühlt 2–3 Tage haltbar. Kasseler beim Aufwärmen vollständig durcherhitzen.
