@@ -1,3 +1,14 @@
+---
+title: "Kürbis-Kokos-Hähnchensuppe"
+kategorie: suppen
+tags:
+  - suppe
+  - kuerbis
+  - kokos
+  - haehnchen
+  - curry
+---
+
 # Kürbis-Kokos-Hähnchensuppe
 
 **Ergibt:** 4 Portionen · **ca. 390 kcal und 31 g Eiweiß pro Portion**
