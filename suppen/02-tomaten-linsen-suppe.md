@@ -20,6 +20,3 @@
 3. Linsen, Tomaten, Brühe und Gewürze zugeben.
 4. 18–22 Minuten köcheln, bis die Linsen weich sind. Bei Bedarf Wasser ergänzen.
 5. Nach Wunsch teilweise pürieren und mit Joghurt servieren.
-
-## Meal-Prep
-Vor dem Kühlen vollständig abkühlen lassen. Gekühlt 2–3 Tage haltbar, gut einfrierbar.
