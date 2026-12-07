@@ -1,3 +1,16 @@
+---
+title: "Cremige Pastinakensuppe"
+kategorie: suppen
+tags:
+  - suppe
+  - vegetarisch
+  - vegan
+  - pastinake
+  - kartoffeln
+  - kokos
+  - cremig
+---
+
 # Cremige Pastinakensuppe
 
 **Ergibt:** 4 Portionen  
