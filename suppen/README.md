@@ -18,6 +18,7 @@ Sammlung verschiedener Suppen- und Eintopfrezepte. Die Rezepte sind unabhängig 
 - [Blumenkohl-Curry-Suppe mit Kichererbsen](12-blumenkohl-curry-suppe.md)
 - [Erbsensuppe mit Kasseler](13-erbsensuppe-kasseler.md)
 - [Mediterrane Hähnchen-Gemüsesuppe](14-mediterrane-haehnchensuppe.md)
+- [Cremige Pastinakensuppe](15-cremige-pastinakensuppe.md)
 
 ## Hinweise
 
