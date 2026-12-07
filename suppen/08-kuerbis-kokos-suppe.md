@@ -19,6 +19,3 @@
 3. Kürbis, Möhre, Curry und Brühe zugeben und 15 Minuten köcheln.
 4. Kokosmilch einrühren und weitere 5 Minuten garen.
 5. Nach Wunsch einen Teil pürieren. Mit Ingwer, Limette und Chili abschmecken.
-
-## Meal-Prep
-Gekühlt 2–3 Tage haltbar und einfrierbar. Vor dem Servieren gut umrühren.
