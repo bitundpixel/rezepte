@@ -18,6 +18,3 @@
 2. Öl erhitzen und Hack krümelig anbraten. Zwiebel und Paprika kurz mitbraten.
 3. Tomaten und Brühe zugeben und 10 Minuten köcheln.
 4. Bohnen und Mais einrühren und weitere 10 Minuten garen. Kräftig abschmecken.
-
-## Meal-Prep
-Gekühlt 2–3 Tage haltbar und sehr gut einfrierbar. Beim Erwärmen etwas Wasser ergänzen.
