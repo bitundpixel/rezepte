@@ -18,6 +18,3 @@
 2. Öl in einem großen Topf erhitzen, Zwiebel und Hähnchen kurz anbraten.
 3. Gemüse zugeben, mit Brühe aufgießen und 15–20 Minuten köcheln lassen.
 4. Erbsen zugeben und weitere 5 Minuten garen. Mit Gewürzen und Petersilie abschmecken.
-
-## Meal-Prep
-In vier Behälter füllen. Gekühlt 2–3 Tage haltbar; für längere Lagerung einfrieren.
