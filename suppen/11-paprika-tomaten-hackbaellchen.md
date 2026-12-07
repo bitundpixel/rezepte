@@ -1,3 +1,15 @@
+---
+title: "Paprika-Tomaten-Suppe mit Hackbällchen"
+kategorie: suppen
+tags:
+  - suppe
+  - rind
+  - hackfleisch
+  - hackbaellchen
+  - paprika
+  - tomate
+---
+
 # Paprika-Tomaten-Suppe mit Hackbällchen
 
 **Ergibt:** 4 Portionen · **ca. 380 kcal und 29 g Eiweiß pro Portion**
