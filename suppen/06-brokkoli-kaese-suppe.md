@@ -17,6 +17,3 @@
 3. Einen Teil der Brokkoliröschen herausnehmen. Rest fein pürieren.
 4. Frischkäse und geriebenen Käse einrühren, nicht mehr stark kochen.
 5. Brokkoliröschen zurückgeben und würzen.
-
-## Meal-Prep
-Gekühlt 2–3 Tage haltbar. Langsam erhitzen und nicht sprudelnd kochen, damit die Käse-Suppe cremig bleibt.
