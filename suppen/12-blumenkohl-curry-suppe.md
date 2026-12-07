@@ -19,6 +19,3 @@
 3. Blumenkohl und Brühe zugeben und 12–15 Minuten köcheln.
 4. Kokosmilch und Kichererbsen einrühren, weitere 5 Minuten garen.
 5. Einen Teil pürieren und mit Limettensaft abschmecken.
-
-## Meal-Prep
-Gekühlt 2–3 Tage haltbar und einfrierbar. Vor dem Servieren umrühren.
