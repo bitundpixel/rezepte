@@ -1,3 +1,14 @@
+---
+title: "Tomaten-Linsen-Suppe"
+kategorie: suppen
+tags:
+  - suppe
+  - vegetarisch
+  - linsen
+  - tomate
+  - proteinreich
+---
+
 # Tomaten-Linsen-Suppe
 
 **Ergibt:** 4 Portionen · **ca. 360 kcal und 20 g Eiweiß pro Portion**
