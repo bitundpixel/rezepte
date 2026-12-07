@@ -1,3 +1,15 @@
+---
+title: "Kartoffel-Lauch-Suppe mit Pute"
+kategorie: suppen
+tags:
+  - suppe
+  - eintopf
+  - pute
+  - kartoffeln
+  - lauch
+  - fleisch
+---
+
 # Kartoffel-Lauch-Suppe mit Pute
 
 **Ergibt:** 4 Portionen · **ca. 340 kcal und 32 g Eiweiß pro Portion**
