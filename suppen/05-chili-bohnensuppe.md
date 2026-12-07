@@ -1,3 +1,15 @@
+---
+title: "Chili-Bohnensuppe mit Rinderhack"
+kategorie: suppen
+tags:
+  - suppe
+  - chili
+  - bohnen
+  - rind
+  - hackfleisch
+  - scharf
+---
+
 # Chili-Bohnensuppe mit Rinderhack
 
 **Ergibt:** 4 Portionen · **ca. 410 kcal und 30 g Eiweiß pro Portion**
