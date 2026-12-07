@@ -1,3 +1,14 @@
+---
+title: "Puten-Gemüseeintopf"
+kategorie: suppen
+tags:
+  - suppe
+  - eintopf
+  - pute
+  - gemuese
+  - kartoffeln
+---
+
 # Puten-Gemüseeintopf
 
 **Ergibt:** 4 Portionen · **ca. 350 kcal und 35 g Eiweiß pro Portion**
