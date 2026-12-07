@@ -7,40 +7,58 @@
   <title>Meine Rezeptsammlung</title>
   <meta name="description" content="Eine persönliche Sammlung von Rezepten – durchsuchbar nach Kategorie und Tags.">
   <style>
-    :root{color-scheme:light;--bg:#f7f5ef;--paper:#fffefa;--ink:#252820;--muted:#73776d;--line:#e7e4da;--accent:#526b4c;--soft:#edf1e8}
-    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,Segoe UI,sans-serif}
-    header{background:#e9eee4;padding:52px 22px 42px;border-bottom:1px solid var(--line)}.wrap{max-width:1080px;margin:auto}
-    .eyebrow{text-transform:uppercase;letter-spacing:.13em;font-size:.75rem;font-weight:700;color:var(--accent)}
-    h1{font:500 clamp(2.2rem,6vw,4rem)/1.08 Georgia,serif;margin:.35rem 0}.intro{max-width:650px;color:#596052;margin:12px 0 0}
-    main{max-width:1080px;margin:30px auto;padding:0 22px 70px}.toolbar{display:grid;grid-template-columns:1fr 220px;gap:12px;margin-bottom:16px}
-    input,select{width:100%;padding:13px 15px;border:1px solid var(--line);border-radius:10px;background:var(--paper);font:inherit;color:var(--ink)}
-    .filters{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 24px}.chip{border:1px solid var(--line);border-radius:99px;background:var(--paper);padding:6px 12px;font-size:.85rem;cursor:pointer}
-    .chip.active{background:var(--accent);border-color:var(--accent);color:white}.meta{color:var(--muted);font-size:.9rem;margin:0 0 15px}
-    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(245px,1fr));gap:15px}
-    .recipe{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:19px;text-align:left;cursor:pointer;transition:transform .15s,border-color .15s}
-    .recipe:hover{transform:translateY(-2px);border-color:#aab69f}.recipe h2{font:500 1.35rem/1.25 Georgia,serif;margin:0 0 9px}.category{color:var(--accent);font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;font-weight:700}
-    .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}.tag{background:var(--soft);color:#4d6048;border-radius:6px;padding:3px 8px;font-size:.75rem}
-    .empty{padding:35px;text-align:center;color:var(--muted);background:var(--paper);border:1px dashed var(--line);border-radius:14px}
-    .detail{display:none;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:clamp(20px,4vw,42px);margin-top:24px}
-    .detail.open{display:block}.back{border:0;background:var(--soft);color:var(--accent);padding:8px 13px;border-radius:8px;cursor:pointer;font:inherit}
-    .detail h1{font-size:clamp(2rem,5vw,3rem);margin:18px 0}.detail h2{font:500 1.5rem Georgia,serif;margin-top:28px}
-    .detail a{color:var(--accent)}.detail li{margin:.35rem 0}.detail img{max-width:100%;height:auto}
-    footer{border-top:1px solid var(--line);padding:22px;color:var(--muted);font-size:.85rem;text-align:center}
-    @media(max-width:600px){.toolbar{grid-template-columns:1fr}header{padding-top:38px}}
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+    :root{color-scheme:light;--bg:#f5f6f2;--surface:#fff;--ink:#202820;--muted:#758075;--line:#e4e9e1;--green:#315b43;--green2:#477456;--mint:#e8f0e8;--lime:#d8e7c9;--shadow:0 12px 35px rgba(34,55,38,.07)}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 'DM Sans',system-ui,sans-serif}
+    header{position:relative;overflow:hidden;background:linear-gradient(120deg,#172e24 0%,#284b36 55%,#3c6748 100%);color:#fff;padding:26px 24px 66px}
+    header:before,header:after{content:"";position:absolute;border:1px solid rgba(255,255,255,.1);border-radius:50%;pointer-events:none}
+    header:before{width:460px;height:460px;right:-110px;top:-250px}header:after{width:340px;height:340px;right:80px;top:-190px}
+    .wrap{max-width:1160px;margin:auto;position:relative;z-index:1}.topline{display:flex;align-items:center;justify-content:space-between;margin-bottom:58px}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.02em}.brandmark{display:grid;place-items:center;width:36px;height:36px;border-radius:11px;background:rgba(255,255,255,.13);font-size:19px}
+    .repo-link{color:#e0ebdf;text-decoration:none;font-size:.88rem;border:1px solid rgba(255,255,255,.24);padding:8px 13px;border-radius:99px}.repo-link:hover{background:rgba(255,255,255,.1)}
+    .eyebrow{text-transform:uppercase;letter-spacing:.16em;font-size:.73rem;font-weight:700;color:#c6d9c4}
+    h1{font:600 clamp(2.7rem,7vw,5.2rem)/1.04 'Playfair Display',Georgia,serif;letter-spacing:-.035em;margin:12px 0 16px}.intro{max-width:630px;color:#d9e5d8;font-size:1.08rem;margin:0}
+    main{max-width:1160px;margin:-31px auto 0;padding:0 24px 76px;position:relative;z-index:2}
+    .search-panel{background:var(--surface);border:1px solid rgba(222,230,220,.9);border-radius:18px;padding:17px;box-shadow:var(--shadow);display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:12px}
+    .field{position:relative}.field-icon{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:#89958a;font-size:19px;pointer-events:none}
+    input,select{width:100%;height:54px;padding:0 16px;border:1px solid var(--line);border-radius:11px;background:#fbfcfa;font:inherit;color:var(--ink);outline:none;transition:border-color .15s,box-shadow .15s}
+    input{padding-left:48px}input:focus,select:focus{border-color:#82a58a;box-shadow:0 0 0 3px rgba(71,116,86,.12)}
+    .section-head{display:flex;align-items:end;justify-content:space-between;gap:15px;margin:36px 0 14px}.section-head h2{font:600 1.8rem 'Playfair Display',Georgia,serif;margin:0}.section-head p{margin:0;color:var(--muted);font-size:.9rem}
+    .filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 25px}.chip{border:1px solid #dfe7dd;border-radius:99px;background:#fff;padding:7px 13px;font:500 .83rem 'DM Sans',sans-serif;color:#566457;cursor:pointer;transition:.15s}
+    .chip:hover{border-color:#9bb59e;background:#f4f8f2}.chip.active{background:var(--green);border-color:var(--green);color:white}
+    .meta{color:var(--muted);font-size:.88rem;margin:0 0 14px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:17px}
+    .recipe{position:relative;min-height:188px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:21px;text-align:left;cursor:pointer;overflow:hidden;transition:transform .18s,box-shadow .18s,border-color .18s}
+    .recipe:after{content:"↗";position:absolute;right:19px;top:18px;color:#9aa99b;font-size:1.05rem;transition:transform .18s}
+    .recipe:hover{transform:translateY(-4px);border-color:#c5d6c5;box-shadow:var(--shadow)}.recipe:hover:after{transform:translate(2px,-2px);color:var(--green)}
+    .category{display:inline-flex;color:var(--green2);font-size:.72rem;text-transform:uppercase;letter-spacing:.11em;font-weight:700;background:var(--mint);padding:5px 9px;border-radius:6px}
+    .recipe h2{font:600 1.35rem/1.28 'Playfair Display',Georgia,serif;margin:17px 26px 8px 0}.recipe .meta{display:block;font-size:.82rem;margin:0}
+    .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:15px}.tag{background:#f2f5ef;color:#627163;border-radius:6px;padding:3px 8px;font-size:.72rem}
+    .empty{grid-column:1/-1;padding:44px;text-align:center;color:var(--muted);background:#fff;border:1px dashed #d5dfd4;border-radius:16px}
+    .detail{display:none;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:clamp(22px,5vw,54px);margin-top:24px;box-shadow:var(--shadow)}
+    .detail.open{display:block}.back{border:1px solid var(--line);background:#f7f9f5;color:var(--green);padding:9px 14px;border-radius:9px;cursor:pointer;font:600 .9rem 'DM Sans',sans-serif}
+    .detail h1{font:600 clamp(2.2rem,5vw,3.5rem)/1.12 'Playfair Display',Georgia,serif;color:var(--ink);margin:22px 0}.detail h2{font:600 1.55rem 'Playfair Display',Georgia,serif;margin-top:32px;color:var(--green)}
+    .detail p,.detail li{max-width:780px}.detail li{margin:.45rem 0}.detail a{color:var(--green2);font-weight:600}.detail hr{border:0;border-top:1px solid var(--line);margin:26px 0}
+    footer{border-top:1px solid var(--line);padding:26px 20px;color:var(--muted);font-size:.84rem;text-align:center}footer a{color:var(--green)}
+    @media(max-width:680px){header{padding:20px 20px 58px}.topline{margin-bottom:42px}.repo-link{font-size:.78rem}.intro{font-size:.98rem}main{padding:0 15px 55px}.search-panel{grid-template-columns:1fr;padding:12px;border-radius:15px}.section-head{align-items:start;flex-direction:column;margin-top:29px}.grid{grid-template-columns:1fr}.recipe{min-height:160px}}
+    @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
   </style>
 </head>
 <body>
-<header><div class="wrap"><div class="eyebrow">Küche · Sammlung · Inspiration</div><h1>Meine Rezeptsammlung</h1><p class="intro">Alle Lieblingsrezepte an einem Ort. Suche nach Rezeptnamen, stöbere in Kategorien oder filtere nach Zutaten und Eigenschaften.</p></div></header>
+<header><div class="wrap"><div class="topline"><div class="brand"><span class="brandmark">✳</span><span>REZEPTARCHIV</span></div><a class="repo-link" href="https://github.com/bitundpixel/rezepte" target="_blank" rel="noopener">Auf GitHub ansehen ↗</a></div><div class="eyebrow">Küche · Sammlung · Inspiration</div><h1>Was kochen wir<br>heute?</h1><p class="intro">Eine Sammlung guter Rezepte – zum Entdecken, Nachkochen und immer wieder Finden.</p></div></header>
 <main>
   <section id="browse">
-    <div class="toolbar"><input id="search" type="search" placeholder="Rezept oder Zutat suchen …" aria-label="Rezepte durchsuchen"><select id="category" aria-label="Kategorie"><option value="">Alle Kategorien</option></select></div>
+    <div class="search-panel">
+      <div class="field"><span class="field-icon">⌕</span><input id="search" type="search" placeholder="Suche nach Rezepten, Zutaten oder Tags …" aria-label="Rezepte durchsuchen"></div>
+      <select id="category" aria-label="Kategorie"><option value="">Alle Kategorien</option></select>
+    </div>
+    <div class="section-head"><h2>Rezepte entdecken</h2><p>Finde dein nächstes Lieblingsgericht.</p></div>
     <div class="filters" id="tagFilters" aria-label="Beliebte Tags"></div>
     <p class="meta" id="count">Rezepte werden geladen …</p>
     <div class="grid" id="recipes"></div>
   </section>
-  <article class="detail" id="detail"><button class="back" id="back">← Zurück zur Übersicht</button><div id="recipeContent"></div></article>
+  <article class="detail" id="detail"><button class="back" id="back">← Alle Rezepte</button><div id="recipeContent"></div></article>
 </main>
-<footer>Die Rezepte liegen als Markdown-Dateien im öffentlichen GitHub-Repository.</footer>
+<footer>Mit Liebe gesammelt · <a href="https://github.com/bitundpixel/rezepte" target="_blank" rel="noopener">Rezeptsammlung auf GitHub</a></footer>
 <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
 <script>
 const owner='bitundpixel', repo='rezepte', branch='main';
