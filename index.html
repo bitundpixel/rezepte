@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f5ef">
+  <title>Meine Rezeptsammlung</title>
+  <meta name="description" content="Eine persönliche Sammlung von Rezepten – durchsuchbar nach Kategorie und Tags.">
+  <style>
+    :root{color-scheme:light;--bg:#f7f5ef;--paper:#fffefa;--ink:#252820;--muted:#73776d;--line:#e7e4da;--accent:#526b4c;--soft:#edf1e8}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,Segoe UI,sans-serif}
+    header{background:#e9eee4;padding:52px 22px 42px;border-bottom:1px solid var(--line)}.wrap{max-width:1080px;margin:auto}
+    .eyebrow{text-transform:uppercase;letter-spacing:.13em;font-size:.75rem;font-weight:700;color:var(--accent)}
+    h1{font:500 clamp(2.2rem,6vw,4rem)/1.08 Georgia,serif;margin:.35rem 0}.intro{max-width:650px;color:#596052;margin:12px 0 0}
+    main{max-width:1080px;margin:30px auto;padding:0 22px 70px}.toolbar{display:grid;grid-template-columns:1fr 220px;gap:12px;margin-bottom:16px}
+    input,select{width:100%;padding:13px 15px;border:1px solid var(--line);border-radius:10px;background:var(--paper);font:inherit;color:var(--ink)}
+    .filters{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 24px}.chip{border:1px solid var(--line);border-radius:99px;background:var(--paper);padding:6px 12px;font-size:.85rem;cursor:pointer}
+    .chip.active{background:var(--accent);border-color:var(--accent);color:white}.meta{color:var(--muted);font-size:.9rem;margin:0 0 15px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(245px,1fr));gap:15px}
+    .recipe{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:19px;text-align:left;cursor:pointer;transition:transform .15s,border-color .15s}
+    .recipe:hover{transform:translateY(-2px);border-color:#aab69f}.recipe h2{font:500 1.35rem/1.25 Georgia,serif;margin:0 0 9px}.category{color:var(--accent);font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;font-weight:700}
+    .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}.tag{background:var(--soft);color:#4d6048;border-radius:6px;padding:3px 8px;font-size:.75rem}
+    .empty{padding:35px;text-align:center;color:var(--muted);background:var(--paper);border:1px dashed var(--line);border-radius:14px}
+    .detail{display:none;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:clamp(20px,4vw,42px);margin-top:24px}
+    .detail.open{display:block}.back{border:0;background:var(--soft);color:var(--accent);padding:8px 13px;border-radius:8px;cursor:pointer;font:inherit}
+    .detail h1{font-size:clamp(2rem,5vw,3rem);margin:18px 0}.detail h2{font:500 1.5rem Georgia,serif;margin-top:28px}
+    .detail a{color:var(--accent)}.detail li{margin:.35rem 0}.detail img{max-width:100%;height:auto}
+    footer{border-top:1px solid var(--line);padding:22px;color:var(--muted);font-size:.85rem;text-align:center}
+    @media(max-width:600px){.toolbar{grid-template-columns:1fr}header{padding-top:38px}}
+  </style>
+</head>
+<body>
+<header><div class="wrap"><div class="eyebrow">Küche · Sammlung · Inspiration</div><h1>Meine Rezeptsammlung</h1><p class="intro">Alle Lieblingsrezepte an einem Ort. Suche nach Rezeptnamen, stöbere in Kategorien oder filtere nach Zutaten und Eigenschaften.</p></div></header>
+<main>
+  <section id="browse">
+    <div class="toolbar"><input id="search" type="search" placeholder="Rezept oder Zutat suchen …" aria-label="Rezepte durchsuchen"><select id="category" aria-label="Kategorie"><option value="">Alle Kategorien</option></select></div>
+    <div class="filters" id="tagFilters" aria-label="Beliebte Tags"></div>
+    <p class="meta" id="count">Rezepte werden geladen …</p>
+    <div class="grid" id="recipes"></div>
+  </section>
+  <article class="detail" id="detail"><button class="back" id="back">← Zurück zur Übersicht</button><div id="recipeContent"></div></article>
+</main>
+<footer>Die Rezepte liegen als Markdown-Dateien im öffentlichen GitHub-Repository.</footer>
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<script>
+const owner='bitundpixel', repo='rezepte', branch='main';
+const api='https://api.github.com/repos/'+owner+'/'+repo;
+const raw='https://raw.githubusercontent.com/'+owner+'/'+repo+'/'+branch+'/';
+let all=[], activeTag='';
+const $=id=>document.getElementById(id);
+function frontmatter(s){const m=s.match(/^---\s*\n([\s\S]*?)\n---\s*\n?/);if(!m)return {meta:{},body:s};const y=m[1],meta={};for(const line of y.split(/\r?\n/)){let a=line.match(/^([\w-]+):\s*(.*)$/);if(a)meta[a[1]]=a[2].replace(/^["']|["']$/g,'');else if((a=line.match(/^\s+-\s+(.+)$/))){(meta.tags??=[]).push(a[1].trim().replace(/^["']|["']$/g,''));}}return {meta,body:s.slice(m[0].length)}}
+function titleFrom(path,body){let h=body.match(/^#\s+(.+)$/m);return h?h[1]:path.split('/').pop().replace(/\.md$/,'').replace(/[-_]/g,' ')}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+async function load(){try{const tree=await fetch(api+'/git/trees/'+branch+'?recursive=1').then(r=>{if(!r.ok)throw Error('GitHub API: '+r.status);return r.json()});const files=tree.tree.filter(x=>x.type==='blob'&&x.path.endsWith('.md')&&x.path!=='README.md'&&!x.path.split('/').some(p=>p.startsWith('.')));const data=await Promise.all(files.map(async f=>{const s=await fetch(raw+f.path).then(r=>r.text());const {meta,body}=frontmatter(s);return {path:f.path,body,meta,title:meta.title||titleFrom(f.path,body),category:meta.kategorie||f.path.split('/')[0]||'allgemein',tags:Array.isArray(meta.tags)?meta.tags:[]}}));all=data.sort((a,b)=>a.title.localeCompare(b.title,'de'));buildFilters();render()}catch(e){$('count').textContent='Die Rezepte konnten nicht geladen werden. Bitte später erneut versuchen.';console.error(e)}}
+function buildFilters(){const cats=[...new Set(all.map(x=>x.category))].sort();cats.forEach(c=>{const o=document.createElement('option');o.value=c;o.textContent=c[0].toUpperCase()+c.slice(1);$('category').append(o)});const tags=[...new Set(all.flatMap(x=>x.tags))].sort();$('tagFilters').innerHTML=tags.slice(0,18).map(t=>'<button class="chip" data-tag="'+esc(t)+'">'+esc(t)+'</button>').join('');$('tagFilters').addEventListener('click',e=>{const b=e.target.closest('[data-tag]');if(!b)return;activeTag=activeTag===b.dataset.tag?'':b.dataset.tag;document.querySelectorAll('.chip').forEach(x=>x.classList.toggle('active',x.dataset.tag===activeTag));render()})}
+function render(){const q=$('search').value.toLocaleLowerCase('de'),cat=$('category').value;const found=all.filter(r=>(!cat||r.category===cat)&&(!activeTag||r.tags.includes(activeTag))&&(!q||(r.title+' '+r.body+' '+r.tags.join(' ')+' '+r.category).toLocaleLowerCase('de').includes(q)));$('count').textContent=found.length+' von '+all.length+' Rezepten';$('recipes').innerHTML=found.length?found.map((r)=>'<button class="recipe" data-path="'+esc(r.path)+'"><span class="category">'+esc(r.category)+'</span><h2>'+esc(r.title)+'</h2><span class="meta">'+esc((r.meta.zeit||r.meta.zubereitungszeit||'').replace(/^["']|["']$/g,''))+'</span><div class="tags">'+r.tags.map(t=>'<span class="tag">'+esc(t)+'</span>').join('')+'</div></button>').join(''):'<div class="empty">Keine passenden Rezepte gefunden.</div>'}
+$('recipes').addEventListener('click',e=>{const b=e.target.closest('[data-path]');if(!b)return;const r=all.find(x=>x.path===b.dataset.path);$('recipeContent').innerHTML='<div class="category">'+esc(r.category)+'</div><h1>'+esc(r.title)+'</h1>'+marked.parse(r.body)+'<p><a href="https://github.com/'+owner+'/'+repo+'/blob/'+branch+'/'+r.path+'" target="_blank" rel="noopener">Rezeptdatei auf GitHub öffnen ↗</a></p>';$('browse').style.display='none';$('detail').classList.add('open');window.scrollTo(0,0)});
+$('back').addEventListener('click',()=>{$('detail').classList.remove('open');$('browse').style.display='block';window.scrollTo(0,0)});
+$('search').addEventListener('input',render);$('category').addEventListener('change',render);
+load();
+</script>
+</body></html>
