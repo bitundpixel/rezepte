@@ -21,6 +21,3 @@
 3. Tomaten und Brühe zugeben, 15 Minuten köcheln.
 4. Bohnen, Erbsen und Nudeln zugeben und nach Packungsangabe garen.
 5. Mit Kräutern, Pfeffer und Salz abschmecken.
-
-## Meal-Prep
-Für beste Konsistenz Nudeln separat kochen und portionsweise zugeben. Gekühlt 2–3 Tage haltbar.
