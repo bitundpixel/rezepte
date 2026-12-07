@@ -18,6 +18,3 @@
 3. Lauch und Zwiebel kurz anschwitzen. Kartoffeln und Brühe zugeben.
 4. 15–18 Minuten köcheln, bis die Kartoffeln weich sind.
 5. Frischkäse einrühren, Suppe teilweise pürieren und Pute wieder zugeben. 5 Minuten gar ziehen lassen.
-
-## Meal-Prep
-Gekühlt 2–3 Tage haltbar. Beim Aufwärmen gut umrühren und bei Bedarf Brühe ergänzen.
