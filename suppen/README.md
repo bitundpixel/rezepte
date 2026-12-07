@@ -20,6 +20,15 @@ Sammlung verschiedener Suppen- und Eintopfrezepte. Die Rezepte sind unabhängig 
 - [Mediterrane Hähnchen-Gemüsesuppe](14-mediterrane-haehnchensuppe.md)
 - [Cremige Pastinakensuppe](15-cremige-pastinakensuppe.md)
 
+## Tags
+
+Jedes Rezept enthält am Anfang strukturierte Metadaten im YAML-Frontmatter:
+
+- `kategorie`: übergeordnete Rezeptkategorie, hier `suppen`
+- `tags`: Suchbegriffe zu Küche, Gerichtstyp, Hauptzutaten und Eigenschaften, z. B. `vegetarisch`, `haehnchen`, `linsen` oder `curry`
+
+Tags werden einheitlich kleingeschrieben und ohne Umlaute geführt. Ein Rezept kann mehrere Tags haben.
+
 ## Hinweise
 
 - Mengen und Nährwerte beziehen sich auf die im jeweiligen Rezept angegebene Portionszahl.
