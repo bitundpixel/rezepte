@@ -1,3 +1,15 @@
+---
+title: "Hähnchen-Gemüsesuppe"
+kategorie: suppen
+tags:
+  - suppe
+  - eintopf
+  - haehnchen
+  - gemuese
+  - high-protein
+  - deutsch
+---
+
 # Hähnchen-Gemüsesuppe
 
 **Ergibt:** 4 Portionen · **ca. 330 kcal und 38 g Eiweiß pro Portion**
