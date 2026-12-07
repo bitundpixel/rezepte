@@ -20,6 +20,3 @@
 3. Möhren und Pilze 5 Minuten mitköcheln lassen.
 4. Nudeln nach Packungsangabe separat garen oder direkt in der Suppe ziehen lassen.
 5. Pak Choi und Sojasauce zugeben, kurz zusammenfallen lassen. Mit Limette und Frühlingszwiebeln abschmecken.
-
-## Meal-Prep
-Nudeln am besten separat lagern und erst beim Servieren zugeben. Suppe ohne Nudeln gekühlt 2–3 Tage haltbar.
