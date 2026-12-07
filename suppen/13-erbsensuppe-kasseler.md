@@ -1,3 +1,15 @@
+---
+title: "Erbsensuppe mit Kasseler"
+kategorie: suppen
+tags:
+  - suppe
+  - eintopf
+  - erbsen
+  - kasseler
+  - schwein
+  - deutsch
+---
+
 # Erbsensuppe mit Kasseler
 
 **Ergibt:** 4 Portionen · **ca. 390 kcal und 32 g Eiweiß pro Portion**
