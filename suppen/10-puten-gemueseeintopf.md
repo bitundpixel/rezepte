@@ -19,6 +19,3 @@
 3. Gemüse und Kartoffeln kurz anschwitzen, Brühe zugießen.
 4. 15 Minuten köcheln, Bohnen und Pute zugeben.
 5. Weitere 8–10 Minuten garen, bis alles durch ist. Würzen.
-
-## Meal-Prep
-Gekühlt 2–3 Tage haltbar. Beim Aufwärmen vollständig durcherhitzen.
