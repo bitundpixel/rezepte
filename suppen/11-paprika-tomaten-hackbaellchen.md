@@ -19,6 +19,3 @@
 3. Öl erhitzen, Hackbällchen rundherum anbraten und herausnehmen.
 4. Zwiebel, Paprika und Knoblauch anschwitzen. Tomaten und Brühe zugießen.
 5. 10 Minuten köcheln, Hackbällchen zugeben und weitere 8–10 Minuten garen, bis sie durch sind. Abschmecken.
-
-## Meal-Prep
-Gekühlt 2–3 Tage haltbar und einfrierbar. Hackbällchen beim Aufwärmen vollständig durcherhitzen.
