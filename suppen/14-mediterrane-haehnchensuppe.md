@@ -1,3 +1,14 @@
+---
+title: "Mediterrane Hähnchen-Gemüsesuppe"
+kategorie: suppen
+tags:
+  - suppe
+  - mediterran
+  - haehnchen
+  - gemuese
+  - tomate
+---
+
 # Mediterrane Hähnchen-Gemüsesuppe
 
 **Ergibt:** 4 Portionen · **ca. 340 kcal und 35 g Eiweiß pro Portion**
