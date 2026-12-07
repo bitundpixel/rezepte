@@ -1,3 +1,16 @@
+---
+title: "Karotten-Ingwer-Linsen-Suppe"
+kategorie: suppen
+tags:
+  - suppe
+  - vegetarisch
+  - vegan-option
+  - linsen
+  - karotten
+  - ingwer
+  - curry
+---
+
 # Karotten-Ingwer-Linsen-Suppe
 
 **Ergibt:** 4 Portionen · **ca. 330 kcal und 17 g Eiweiß pro Portion**
