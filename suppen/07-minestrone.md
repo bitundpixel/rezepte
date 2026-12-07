@@ -1,3 +1,15 @@
+---
+title: "Italienische Minestrone"
+kategorie: suppen
+tags:
+  - suppe
+  - italienisch
+  - vegetarisch
+  - gemuese
+  - bohnen
+  - nudeln
+---
+
 # Italienische Minestrone
 
 **Ergibt:** 4 Portionen · **ca. 350 kcal und 16 g Eiweiß pro Portion**
