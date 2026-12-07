@@ -48,7 +48,7 @@ const api='https://api.github.com/repos/'+owner+'/'+repo;
 const raw='https://raw.githubusercontent.com/'+owner+'/'+repo+'/'+branch+'/';
 let all=[], activeTag='';
 const $=id=>document.getElementById(id);
-function frontmatter(s){const m=s.match(/^---\s*\n([\s\S]*?)\n---\s*\n?/);if(!m)return {meta:{},body:s};const y=m[1],meta={};for(const line of y.split(/\r?\n/)){let a=line.match(/^([\w-]+):\s*(.*)$/);if(a)meta[a[1]]=a[2].replace(/^["']|["']$/g,'');else if((a=line.match(/^\s+-\s+(.+)$/))){(meta.tags??=[]).push(a[1].trim().replace(/^["']|["']$/g,''));}}return {meta,body:s.slice(m[0].length)}}
+function frontmatter(s){const m=s.match(/^---\s*\n([\s\S]*?)\n---\s*\n?/);if(!m)return {meta:{},body:s};const y=m[1],meta={};let currentKey='';for(const line of y.split(/\r?\n/)){const a=line.match(/^([\w-]+):\s*(.*)$/);if(a){currentKey=a[1];const value=a[2].trim();meta[currentKey]=currentKey==='tags'?[]:value.replace(/^["']|["']$/g,'');if(currentKey==='tags'&&value){meta.tags=value.split(',').map(x=>x.trim().replace(/^["']|["']$/g,'')).filter(Boolean);}}else{const item=line.match(/^\s+-\s+(.+)$/);if(item&&currentKey==='tags'){if(!Array.isArray(meta.tags))meta.tags=[];meta.tags.push(item[1].trim().replace(/^["']|["']$/g,''));}}}return {meta,body:s.slice(m[0].length)}}
 function titleFrom(path,body){let h=body.match(/^#\s+(.+)$/m);return h?h[1]:path.split('/').pop().replace(/\.md$/,'').replace(/[-_]/g,' ')}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 const recipePaths=[
