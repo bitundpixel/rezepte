@@ -70,6 +70,7 @@ function frontmatter(s){const m=s.match(/^---\s*\n([\s\S]*?)\n---\s*\n?/);if(!m)
 function titleFrom(path,body){let h=body.match(/^#\s+(.+)$/m);return h?h[1]:path.split('/').pop().replace(/\.md$/,'').replace(/[-_]/g,' ')}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 const recipePaths=[
+'italienisch/lasagne.md',
 'indisch/butter-chicken.md',
 'chinesisch/dandan-noodles.md',
 'suppen/01-haehnchen-gemuesesuppe.md','suppen/02-tomaten-linsen-suppe.md','suppen/03-kartoffel-lauch-suppe.md','suppen/04-asiatische-haehnchensuppe.md','suppen/05-chili-bohnensuppe.md','suppen/06-brokkoli-kaese-suppe.md','suppen/07-minestrone.md','suppen/08-kuerbis-kokos-suppe.md','suppen/09-karotten-ingwer-linsen-suppe.md','suppen/10-puten-gemueseeintopf.md','suppen/11-paprika-tomaten-hackbaellchen.md','suppen/12-blumenkohl-curry-suppe.md','suppen/13-erbsensuppe-kasseler.md','suppen/14-mediterrane-haehnchensuppe.md','suppen/15-cremige-pastinakensuppe.md'
