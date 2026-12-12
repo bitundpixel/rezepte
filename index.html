@@ -71,6 +71,7 @@ function titleFrom(path,body){let h=body.match(/^#\s+(.+)$/m);return h?h[1]:path
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 const recipePaths=[
 'italienisch/lasagne.md',
+'italienisch/spaghetti-carbonara.md',
 'suesses/super-leckere-waffeln.md',
 'plaetzchen/schoko-mandel-makronen.md',
 'indisch/butter-chicken.md',
